@@ -276,11 +276,11 @@ tbody tr:hover{background:#FCFAF6}
   // الكمية والإجمالي
   var qty = $('#i-qty'), tTotal = $('#t-total'), fTotal = $('#f-total');
   var max = parseInt(qty.getAttribute('max'), 10) || 3;
-  var unit = Number(cfg.price) || 0;
+  var unit = function () { return Number(cfg.price) || 0; };
   function paint() {
     var q = Math.min(max, Math.max(1, parseInt(qty.value, 10) || 1));
     qty.value = q;
-    var t = unit * q;
+    var t = unit() * q;
     if (tTotal) tTotal.textContent = t.toLocaleString('en-US') + ' ' + (cfg.currency || 'ج.م');
     if (fTotal) fTotal.value = t;
   }
@@ -397,8 +397,57 @@ tbody tr:hover{background:#FCFAF6}
     form.action = cfg.ordersUrl;
     form.submit();
   });
+
+  window.__htRefresh = paint;
 })();
 
 </script>
+<script>
+/* بيقرا products.json ويحدّث الصفحة من غير build. عدّل الملف وارفع، وخلاص. */
+(function () {
+  function money(n) { return Number(n).toLocaleString('en-US'); }
+  fetch('products.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.products) return;
+    var p = d.products.filter(function (x) { return x.active !== false; })[0];
+    if (!p) return;
+    var cur = d.currency || 'ج.م';
+    var q = function (s) { return document.querySelector(s); };
+    var set = function (s, v) { var e = q(s); if (e && v != null) e.textContent = v; };
+    document.title = (p.seo && p.seo.title) || p.name;
+    set('h1', p.name); set('.tag', p.tagline);
+    var pb = q('.price b'); if (pb) pb.textContent = money(p.price);
+    var ps = q('.price s');
+    if (ps) { if (p.compareAt) ps.textContent = money(p.compareAt) + ' ' + cur; else ps.remove(); }
+    var em = q('.price em');
+    if (em) { if (p.compareAt && p.compareAt > p.price) em.textContent = 'وفّر ' + Math.round((1 - p.price / p.compareAt) * 100) + '%'; else em.remove(); }
+    if (p.offer) { set('.offer b', p.offer.headline); set('.offer small', p.offer.sub); }
+    if (p.bullets && p.bullets.length) {
+      var ul = q('.bullets');
+      if (ul) ul.innerHTML = p.bullets.map(function (b) { return '<li>' + String(b).replace(/</g, '&lt;') + '</li>'; }).join('');
+    }
+    function setImg(el, src) {
+      if (!el || !src) return;
+      var prev = el.src;
+      el.onerror = function () { el.onerror = null; el.src = prev; };
+      el.src = src;
+    }
+    if (p.images && p.images.length) {
+      setImg(q('#g-main'), p.images[0]);
+      document.querySelectorAll('.thumbs button').forEach(function (btn, i) {
+        var im = p.images[i % p.images.length];
+        btn.setAttribute('data-img', im);
+        setImg(btn.querySelector('img'), im);
+      });
+    }
+    var f = q('input[name=unitPrice]'); if (f) f.value = p.price;
+    var fp = q('input[name=product]'); if (fp) fp.value = p.slug;
+    var fn = q('input[name=productName]'); if (fn) fn.value = p.name;
+    if (window.STORE) { window.STORE.price = Number(p.price); window.STORE.product = p.name; window.STORE.currency = cur; }
+    var st = q('.stickybar .p'); if (st) st.textContent = money(p.price) + ' ' + cur;
+    if (window.__htRefresh) window.__htRefresh();
+  }).catch(function () {});
+})();
+</script>
+
 </body>
 </html>
