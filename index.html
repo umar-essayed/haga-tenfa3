@@ -152,12 +152,12 @@ tbody tr:hover{background:#FCFAF6}
         <s>899 ج.م</s>
         <em>وفّر 39%</em>
       </div>
-      <div class="offer"><b>شحن مجاني + الدفع عند الاستلام</b><small>بتستلم وتشوف المنتج في إيدك، وبعدين تدفع للراجل</small></div>
+      <div class="offer"><b>السعر شامل الشحن + الدفع عند الاستلام</b><small>بتدفع ٥٤٩ ج.م بس للمندوب لما يوصلك. مفيش أي مبلغ زيادة.</small></div>
       <a class="cta" href="#order">اطلب دلوقتي — الدفع عند الاستلام</a>
       <ul class="trust">
         <li>الدفع عند الاستلام — بتشوف المنتج قبل ما تدفع</li>
-        <li>الشحن مجاني على كل الأوردرات</li>
-        <li>التوصيل 2-5 أيام عمل حسب المحافظة</li>
+        <li>السعر شامل الشحن لكل محافظات مصر — مفيش أي مبلغ زيادة على المندوب</li>
+        <li>التوصيل 2-5 أيام عمل حسب المحافظة — الشحن داخل في السعر</li>
         <li>استبدال أو استرجاع خلال 14 يوم لو المنتج فيه عيب</li>
       </ul>
     </div>
@@ -217,7 +217,7 @@ tbody tr:hover{background:#FCFAF6}
       <input id="i-notes" name="notes" type="text" placeholder="وقت مناسب للاتصال، أو أي حاجة تحب تقولها">
     </div>
 
-    <div class="total"><span>الإجمالي (شحن مجاني)</span><b id="t-total">549 ج.م</b></div>
+    <div class="total"><span>الإجمالي (شامل الشحن)</span><b id="t-total">549 ج.م</b></div>
 
     <button class="cta" type="submit">تأكيد الطلب — الدفع عند الاستلام</button>
     <p class="note">مفيش دفع أونلاين ومفيش كارت. بتدفع للراجل لما المنتج يوصلك.</p>
@@ -226,18 +226,19 @@ tbody tr:hover{background:#FCFAF6}
 
   <div class="confirm" id="confirm">
     <div class="tick">✓</div>
-    <h3>وصلنا طلبك</h3>
-    <p class="note">هنكلمك على الرقم اللي كتبته عشان نأكد العنوان قبل الشحن.</p>
+    <h3>خطوة واحدة بس</h3>
+    <p class="note">اضغط الزرار وابعت الرسالة على واتساب. <b>الأوردر بيتأكد لما الرسالة تتبعت.</b></p>
+    <a class="cta" id="c-wa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
     <div class="code" id="c-code">—</div>
     <dl id="c-list"></dl>
-    <a class="cta ghost" id="c-wa" href="#" target="_blank" rel="noopener">كلمنا على واتساب</a>
+    <p class="note">لو واتساب مفتحش، اضغط الزرار تاني. أو كلمنا على <a href="https://wa.me/201034293703" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">واتساب</a></p>
   </div>
 </section></div>
 
   <section class="band wrap faq">
     <h2>أسئلة بتتكرر</h2>
     <details><summary>بدفع إزاي؟</summary><p>الدفع عند الاستلام. مفيش دفع أونلاين ومفيش كارت خالص — بتدفع كاش للمندوب لما يوصلك.</p></details>
-    <details><summary>التوصيل بياخد قد إيه؟</summary><p>التوصيل 2-5 أيام عمل حسب المحافظة حسب المحافظة، والشحن مجاني.</p></details>
+    <details><summary>بدفع شحن زيادة؟</summary><p>لأ. التوصيل 2-5 أيام عمل حسب المحافظة — الشحن داخل في السعر، والسعر اللي فوق شامل الشحن — المندوب بياخد المبلغ المكتوب بس.</p></details>
     <details><summary>لو مش عاجبني؟</summary><p>استبدال أو استرجاع خلال 14 يوم لو المنتج فيه عيب. كلمنا على واتساب وبنرتب الاسترجاع.</p></details>
     <details><summary>هتتصلوا بيا؟</summary><p>بنكلمك على الرقم اللي كتبته قبل ما نرسل، عشان نتأكد من العنوان.</p></details>
   </section>
@@ -246,7 +247,7 @@ tbody tr:hover{background:#FCFAF6}
   <div class="wrap">
     <p><strong>حاجة تنفع</strong> — أدوات صغيرة بتوفر وقت ومجهود</p>
     <p>للاستفسار: <a href="https://wa.me/201034293703" target="_blank" rel="noopener">واتساب</a> · umaressayed@gmail.com</p>
-    <p>الشحن مجاني على كل الأوردرات · استبدال أو استرجاع خلال 14 يوم لو المنتج فيه عيب</p>
+    <p>السعر شامل الشحن لكل محافظات مصر — مفيش أي مبلغ زيادة على المندوب · استبدال أو استرجاع خلال 14 يوم لو المنتج فيه عيب</p>
   </div>
 </footer>
 <div class="stickybar">
@@ -331,9 +332,30 @@ tbody tr:hover{background:#FCFAF6}
     } catch (e) {}
   }
 
+  function waText(o) {
+    var money = Number(o.total).toLocaleString('en-US') + ' ' + (cfg.currency || 'ج.م');
+    var lines = [
+      'طلب جديد من ' + (cfg.brand || ''),
+      'كود الطلب: ' + o.code,
+      'المنتج: ' + o.productName,
+      'الكمية: ' + o.qty,
+      'الإجمالي: ' + money + ' (شامل الشحن)',
+      'الاسم: ' + o.name,
+      'الموبايل: ' + o.phone,
+      'المحافظة: ' + o.gov,
+      'العنوان: ' + o.address
+    ];
+    if (o.notes) lines.push('ملاحظات: ' + o.notes);
+    return lines.join('\n');
+  }
+
+  function waUrl(o) {
+    return 'https://wa.me/' + (cfg.whatsapp || '') + '?text=' + encodeURIComponent(waText(o));
+  }
+
   function showConfirm(o) {
     var box = $('#confirm');
-    if (!box) return;
+    if (!box) return null;
     form.style.display = 'none';
     var sb = document.querySelector('.stickybar'); if (sb) sb.style.display = 'none';
     box.classList.add('on');
@@ -346,10 +368,15 @@ tbody tr:hover{background:#FCFAF6}
       ['الموبايل', o.phone],
       ['المحافظة', o.gov]
     ];
-    $('#c-list').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + String(r[1]).replace(/</g, '&lt;') + '</dd>'; }).join('');
-    var msg = 'أوردر ' + o.code + '\n' + o.productName + ' × ' + o.qty + '\n' + o.name + ' — ' + o.phone + '\n' + o.gov + ' — ' + o.address;
-    $('#c-wa').href = 'https://wa.me/' + (cfg.whatsapp || '') + '?text=' + encodeURIComponent(msg);
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#c-list').innerHTML = rows.map(function (r) {
+      return '<dt>' + r[0] + '</dt><dd>' + String(r[1]).replace(/</g, '&lt;') + '</dd>';
+    }).join('');
+    var url = waUrl(o);
+    var btn = $('#c-wa');
+    if (btn) btn.href = url;
+    var y = box.getBoundingClientRect().top + window.pageYOffset - 76;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    return url;
   }
 
   form.addEventListener('submit', function (ev) {
@@ -377,25 +404,29 @@ tbody tr:hover{background:#FCFAF6}
     };
     save(o);
 
-    var btn = form.querySelector('button[type=submit]');
-    if (btn) { btn.disabled = true; btn.textContent = 'بنسجل طلبك...'; }
-
-    if (!cfg.ordersUrl) { showConfirm(o); return; } // وضع تجريبي: الأوردر محفوظ على الجهاز بس
-
-    var sink = document.getElementById('sink');
-    if (!sink) {
-      sink = document.createElement('iframe');
-      sink.name = 'sink'; sink.id = 'sink';
-      sink.style.display = 'none';
-      document.body.appendChild(sink);
+    // مسار اختياري: لو فيه Sheet متوصل، ابعتله في الخلفية. مش شرط لنجاح الطلب.
+    if (cfg.ordersUrl) {
+      var sink = document.getElementById('sink');
+      if (!sink) {
+        sink = document.createElement('iframe');
+        sink.name = 'sink'; sink.id = 'sink';
+        sink.style.display = 'none';
+        document.body.appendChild(sink);
+      }
+      var f2 = document.createElement('form');
+      f2.method = 'post'; f2.target = 'sink'; f2.action = cfg.ordersUrl;
+      Object.keys(o).forEach(function (k) {
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = o[k];
+        f2.appendChild(i);
+      });
+      document.body.appendChild(f2);
+      f2.submit();
+      setTimeout(function () { if (f2.parentNode) f2.parentNode.removeChild(f2); }, 2000);
     }
-    var done = false;
-    var finish = function () { if (done) return; done = true; showConfirm(o); };
-    sink.onload = finish;
-    setTimeout(finish, 6000);
-    form.target = 'sink';
-    form.action = cfg.ordersUrl;
-    form.submit();
+
+    var url = showConfirm(o);
+    if (url) { try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
   });
 
   window.__htRefresh = paint;
