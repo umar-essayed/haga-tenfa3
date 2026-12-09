@@ -656,10 +656,10 @@ body.has-sticky{padding-bottom:76px}
       $('#sum-name').textContent = product.name;
       $('#sum-unit').textContent = HT.money(product.price) + ' ' + cur + ' للقطعة';
       $('#q-qty').value = Math.min(5, Math.max(1, qty0));
-      $('#co-currency').textContent = cur;
+      var ccEl = $('#co-currency'); if (ccEl) ccEl.textContent = cur;
 
       /* governorates */
-      var sel = $('#f-gov');
+      var sel = document.querySelector('select#f-gov');
       sel.innerHTML = '<option value="">اختار المحافظة</option>' +
         HT.governorates(site).map(function (g) {
           return '<option value="' + g.name + '">' + g.name + ' — الشحن ' + g.fee + ' ج.م</option>';
